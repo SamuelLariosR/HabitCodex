@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from flask import Flask
 
 from logica.bd import preparar_bd
+from logica.consejos import consejo_al_azar
 from web.api import bp_api
 from web.paginas import bp_paginas
 
@@ -37,6 +38,11 @@ def create_app():
         if respuesta.mimetype == "text/html":
             respuesta.headers["Cache-Control"] = "no-store"
         return respuesta
+
+    @app.context_processor
+    def consejo_del_pie():
+        """Entrega un consejo al azar a todas las plantillas."""
+        return {"consejo": consejo_al_azar()}
 
     app.register_blueprint(bp_paginas)
     app.register_blueprint(bp_api)

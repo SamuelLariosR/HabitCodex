@@ -41,7 +41,10 @@
   </main>
 
   <footer class="pie">
-    <p>HabitCodex · v0.1</p>
+    <p>HabitCodex · v0.2</p>
+    {% if consejo %}
+    <p class="pie-consejo"><span class="pie-consejo-etiqueta">Consejo:</span> {{ consejo }}</p>
+    {% endif %}
   </footer>
 </body>
 </html>

@@ -328,7 +328,7 @@ Con **Locust** se simulan personas usando la aplicación (cada una inicia sesió
 
 > **Nada de esta sección se construye en la versión 0.1.** Se deja escrita para no olvidar el rumbo del proyecto.
 
-## Versión 0.2: marcar hábitos, racha y notas
+## Versión 0.2: marcar hábitos, racha, notas y consejo al azar
 
 - Un hábito se repite **todos los días** desde que se crea.
 - Cada día se puede marcar un hábito como cumplido con una casilla (una vez por día, y se puede desmarcar).
@@ -346,9 +346,38 @@ Con **Locust** se simulan personas usando la aplicación (cada una inicia sesió
 5. Tengo dos hábitos y cumplo solo uno cada día, de lunes a miércoles; hoy no he marcado → racha 3.
 6. Cumplí de lunes a miércoles; hoy marco el único hábito (racha 4) y lo desmarco (vuelve a 3).
 
+### Consejo al azar en el pie de página
+
+Al pie de **todas** las páginas (registro, inicio de sesión, principal y editar) se muestra un consejo corto elegido al azar de una lista fija de 5. Cada vez que se carga una página puede salir uno distinto. Se ve igual con o sin sesión iniciada.
+
+**Lista fija de consejos** (texto exacto; no se cambia una letra sin cambiar esta tabla):
+
+|#|Consejo|
+|---|---|
+|1|"Empieza con algo pequeño: cinco minutos cuentan."|
+|2|"Haz tu hábito a la misma hora cada día."|
+|3|"Si fallas un día, vuelve mañana sin culparte."|
+|4|"Deja a la vista lo que necesitas para tu hábito."|
+|5|"Celebra cada día cumplido, por pequeño que sea."|
+
+**Dónde vive cada parte** (se respetan las tres capas):
+
+- `logica/consejos.py`: guarda la lista y la función `consejo_al_azar()`, que devuelve uno de los 5. No importa Flask ni usa la base de datos.
+- `web/__init__.py`: entrega el consejo a todas las plantillas (con un `context_processor`), así ninguna ruta tiene que pedirlo.
+- `web/templates/base.html`: lo muestra en el `<footer>`, debajo de "HabitCodex · v0.2".
+- `web/static/estilos.css`: estilo `.pie-consejo`.
+
+No se guarda nada en la base ni se agrega a la API: es solo un texto de la página.
+
+**Pruebas del consejo** (`pruebas/test_consejos.py`)
+
+1. La lista tiene exactamente 5 consejos, ninguno vacío ni repetido.
+2. `consejo_al_azar()` siempre devuelve uno de la lista.
+3. Llamándola muchas veces salen los 5 (el azar no está fijo en uno).
+4. El pie de las páginas de inicio de sesión y principal muestra uno de los 5 consejos.
+
 ## Ideas para más adelante
 
-- Consejo al azar al pie de la página (de una lista fija de 5).
 - Calendario para moverse entre días y marcar días pasados.
 - Cambiar el aspecto con React (la API ya existe desde la v0.1, así que la parte visual se podría reemplazar sin tocar las reglas).
 - Estadísticas y recordatorios.

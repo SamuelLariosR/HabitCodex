@@ -2,7 +2,7 @@
 
 Aplicación web para guardar y organizar tus hábitos. Cada persona crea su cuenta y ve solo sus hábitos. Hecha con Python y Flask.
 
-> **Estado:** versión 0.1 terminada. Funcionan el registro, el inicio de sesión, la lista de hábitos, la búsqueda, la exportación CSV y la API, y las pruebas de rendimiento y disponibilidad ya están hechas (resultados en [`resultados/`](resultados/)). El diseño completo está en [`DISEÑO.md`](DISEÑO.md).
+> **Estado:** versión 0.1 terminada. Funcionan el registro, el inicio de sesión, la lista de hábitos, la búsqueda, la exportación CSV y la API, y las pruebas de rendimiento y disponibilidad ya están hechas (resultados en [`resultados/`](resultados/)). El diseño completo está en [`DISEÑO.md`](DISEÑO.md) Se esta revisando y planificando la versión 0.2.
 
 ## Qué se necesita
 

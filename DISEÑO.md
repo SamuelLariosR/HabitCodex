@@ -326,7 +326,7 @@ Con **Locust** se simulan personas usando la aplicación (cada una inicia sesió
 
 # FUTURO: versión 0.2 y posteriores
 
-> **Nada de esta sección se construye en la versión 0.1.** Se deja escrita para no olvidar el rumbo del proyecto.
+> **Nada de esta sección se construye en la versión 0.1.** Se esta empezando a diseñar la versión 0.2.
 
 ## Versión 0.2: marcar hábitos, racha, notas y consejo al azar
 
